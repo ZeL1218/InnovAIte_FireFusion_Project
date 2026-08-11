@@ -1,10 +1,11 @@
 name: FireFusion Multi-API CI/CD Pipeline
 
 on:
+  # developer is the documented integration branch for feature pull requests.
   push:
-    branches: [main, develop]
+    branches: [main, developer]
   pull_request:
-    branches: [main, develop]
+    branches: [main, developer]
 
 permissions:
   contents: read
@@ -24,11 +25,12 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Install FireFusion API dependencies
-        run: |
-          if [ -f backend/firefusion-api/requirements.txt ]; then
-            pip install -r backend/firefusion-api/requirements.txt
-          fi
+      - name: Install FireFusion API test dependencies
+        run: pip install -r backend/firefusion-api/requirements-test.txt
+
+      - name: Run FireFusion API endpoint tests
+        working-directory: backend/firefusion-api
+        run: python -m pytest tests -v
 
       - name: Install Aggregator API dependencies
         run: |

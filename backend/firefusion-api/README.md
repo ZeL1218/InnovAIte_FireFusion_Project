@@ -40,3 +40,22 @@ Both endpoints use the same GeoJSON payload:
 |---|---|
 | Connect | Client registered with connection manager |
 | Disconnect | Client removed; no further messages sent |
+
+## Testing
+
+The Fire Risk Map endpoint tests are located in `tests/` and use pytest with FastAPI's `TestClient`. External RabbitMQ and Redis services are isolated through a controlled service dependency.
+
+From the repository root, install the FireFusion API test dependencies:
+
+```bash
+cd backend/firefusion-api
+python -m pip install -r requirements-test.txt
+```
+
+Run the endpoint tests:
+
+```bash
+python -m pytest tests -v
+```
+
+The GitHub Actions workflow runs these tests for pushes and pull requests targeting `main` or the integration branch, `developer`. Pytest returns exit code `0` when all tests pass. A failed test returns a non-zero exit code, causing the CI step and workflow to fail.
